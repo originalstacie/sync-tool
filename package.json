@@ -1,0 +1,80 @@
+{
+  "publisher": "devenvmanager",
+  "name": "sync-tool",
+  "displayName": "sync-tool",
+  "description": "%extensionDescription%",
+  "version": "1.0.17",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "contributes": {
+    "commands": [
+      {
+        "command": "sync.syncData",
+        "title": "%syncData%"
+      },
+      {
+        "command": "sync.openNpuTerminal",
+        "title": "%openNpuTerminal%"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "sync.syncData",
+          "when": "false"
+        },
+        {
+          "command": "sync.openNpuTerminal",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Sync Tool",
+      "properties": {
+        "sync-tool.autoSyncOnOpenNpuTerminal": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "%autoSyncOnOpenNpuTerminalDesc%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "dev": "npm run watch:esbuild"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.92.0",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "esbuild": "^0.28.1",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
